@@ -22,6 +22,8 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
     return { success: false, error: 'Please enter a valid phone number.' };
   }
 
+  const attendance = formData.attendance === 'declined' ? 'declined' : 'attending';
+
   try {
     const supabase = createAdminClient();
 
@@ -51,24 +53,42 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
       return {
         success: false,
         error:
-          'An RSVP with this email address has already been received and is awaiting approval.',
+          'An RSVP with this email address has already been received.',
       };
     }
 
-    // 3. Create Guest Record: status = 'pending', source = 'rsvp', no ticket or QR generated yet
-    const { error: insertError } = await supabase.from('guests').insert({
+    // 3. Create Guest Record: status = 'pending' (or 'rejected' if declined)
+    const recordPayload: Record<string, unknown> = {
       full_name: fullName,
       email: email,
       phone: phone,
-      status: 'pending',
+      status: attendance === 'declined' ? 'rejected' : 'pending',
       source: 'rsvp',
-    });
+      attendance: attendance,
+    };
+
+    let { error: insertError } = await supabase.from('guests').insert(recordPayload);
+
+    // If attendance column is not yet created in Supabase DB, fallback gracefully
+    if (insertError && (insertError.message?.includes('attendance') || insertError.code === '42703')) {
+      delete recordPayload.attendance;
+      const retry = await supabase.from('guests').insert(recordPayload);
+      insertError = retry.error;
+    }
 
     if (insertError) {
       console.error('Insert RSVP error:', insertError);
       return {
         success: false,
         error: 'We were unable to save your RSVP. Please try again shortly.',
+      };
+    }
+
+    if (attendance === 'declined') {
+      return {
+        success: true,
+        message:
+          'Thank you for letting us know. We appreciate your warm wishes and have recorded that you will be unable to make it.',
       };
     }
 

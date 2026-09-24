@@ -3,10 +3,11 @@ import { DashboardStats } from '@/types/guest';
 
 export const DashboardOverview: React.FC<{ stats: DashboardStats }> = ({ stats }) => {
   const cards = [
-    { label: 'Total Guests', count: stats.totalGuests, color: 'var(--color-text-dark)' },
+    { label: 'Total Registrations', count: stats.totalGuests, color: 'var(--color-text-dark)' },
     { label: 'Pending RSVPs', count: stats.pendingCount, color: 'var(--color-status-pending)' },
     { label: 'Approved Guests', count: stats.approvedCount, color: 'var(--color-status-approved)' },
-    { label: 'Rejected RSVPs', count: stats.rejectedCount, color: 'var(--color-status-rejected)' },
+    { label: 'Attending (Yes)', count: stats.attendingCount, color: 'var(--color-emerald)' },
+    { label: 'Declined (No)', count: stats.declinedCount, color: 'var(--color-text-muted)' },
     { label: 'Revoked Invitations', count: stats.revokedCount, color: 'var(--color-status-revoked)' },
   ];
 

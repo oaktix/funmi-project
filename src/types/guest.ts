@@ -1,5 +1,6 @@
 export type GuestStatus = 'pending' | 'approved' | 'rejected' | 'revoked';
 export type GuestSource = 'rsvp' | 'admin';
+export type AttendanceOption = 'attending' | 'declined';
 
 export interface Guest {
   id: string;
@@ -9,6 +10,7 @@ export interface Guest {
   phone: string;
   status: GuestStatus;
   source: GuestSource;
+  attendance?: AttendanceOption;
   qr_payload: string | null;
   ticket_path: string | null;
   created_at: string;
@@ -23,6 +25,7 @@ export interface RSVPFormData {
   fullName: string;
   email: string;
   phone: string;
+  attendance?: AttendanceOption;
 }
 
 export interface ApiResponse<T = unknown> {
@@ -38,4 +41,6 @@ export interface DashboardStats {
   approvedCount: number;
   rejectedCount: number;
   revokedCount: number;
+  attendingCount: number;
+  declinedCount: number;
 }

@@ -8,6 +8,7 @@ import {
   approveGuestAction,
   rejectGuestAction,
   revokeGuestAction,
+  reactivateGuestAction,
   resendTicketAction,
 } from '@/actions/admin';
 
@@ -20,6 +21,39 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
   const router = useRouter();
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+
+  const handleReactivate = async (guest: Guest) => {
+    try {
+      if (typeof window !== 'undefined' && window.confirm) {
+        const ok = window.confirm(`Reactivate invitation for ${guest.full_name}?`);
+        if (!ok) return;
+      }
+    } catch {
+      // ignore
+    }
+
+    setProcessingId(guest.id);
+    setActionMessage('Reactivating guest invitation...');
+
+    try {
+      const res = await reactivateGuestAction(guest.id);
+      if (res.success) {
+        setActionMessage(res.message || 'Invitation reactivated successfully.');
+        if (onRefresh) onRefresh();
+        router.refresh();
+      } else {
+        const errText = res.error || 'Failed to reactivate invitation.';
+        setActionMessage(`Reactivation error: ${errText}`);
+        alert(`Reactivation error: ${errText}`);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Reactivation request failed.';
+      setActionMessage(`Error: ${msg}`);
+      alert(`Error: ${msg}`);
+    } finally {
+      setProcessingId(null);
+    }
+  };
 
   const handleApprove = async (guest: Guest) => {
     try {
@@ -199,6 +233,7 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
               <th>Name</th>
               <th>Email</th>
               <th>Phone</th>
+              <th>Response</th>
               <th>Status</th>
               <th>Source</th>
               <th>Created</th>
@@ -208,6 +243,7 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
           <tbody>
             {guests.map((guest) => {
               const isProcessing = processingId === guest.id;
+              const isDeclined = guest.attendance === 'declined';
 
               return (
                 <tr key={guest.id}>
@@ -238,6 +274,45 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
                   </td>
                   <td>{guest.email}</td>
                   <td>{guest.phone}</td>
+                  <td>
+                    {isDeclined ? (
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          padding: '3px 8px',
+                          fontSize: '11px',
+                          borderRadius: '2px',
+                          backgroundColor: '#F0EFEA',
+                          color: '#60665F',
+                          border: '1px solid #D6D2C9',
+                          fontWeight: 600,
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        ✕ Declined
+                      </span>
+                    ) : (
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          padding: '3px 8px',
+                          fontSize: '11px',
+                          borderRadius: '2px',
+                          backgroundColor: 'var(--color-status-approved-bg)',
+                          color: 'var(--color-status-approved)',
+                          border: '1px solid #B8D6C9',
+                          fontWeight: 600,
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        ✓ Attending
+                      </span>
+                    )}
+                  </td>
                   <td>
                     <span className={`status-badge status-${guest.status}`}>
                       {guest.status}
@@ -310,9 +385,18 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
                       )}
 
                       {guest.status === 'revoked' && (
-                        <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>
-                          Revoked
-                        </span>
+                        <button
+                          onClick={() => handleReactivate(guest)}
+                          disabled={isProcessing}
+                          className="btn-primary"
+                          style={{
+                            padding: '6px 12px',
+                            fontSize: '11px',
+                            backgroundColor: 'var(--color-emerald)',
+                          }}
+                        >
+                          {isProcessing ? 'Reactivating...' : 'Reactivate'}
+                        </button>
                       )}
 
                       {guest.status === 'rejected' && (

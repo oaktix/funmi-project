@@ -13,7 +13,7 @@ import { revalidatePath } from 'next/cache';
 export async function getDashboardStatsAction(): Promise<DashboardStats> {
   const supabase = createAdminClient();
 
-  const { data, error } = await supabase.from('guests').select('status');
+  const { data, error } = await supabase.from('guests').select('*');
 
   if (error || !data) {
     console.error('Failed to fetch dashboard stats:', error);
@@ -23,6 +23,8 @@ export async function getDashboardStatsAction(): Promise<DashboardStats> {
       approvedCount: 0,
       rejectedCount: 0,
       revokedCount: 0,
+      attendingCount: 0,
+      declinedCount: 0,
     };
   }
 
@@ -33,6 +35,12 @@ export async function getDashboardStatsAction(): Promise<DashboardStats> {
       else if (row.status === 'approved') acc.approvedCount += 1;
       else if (row.status === 'rejected') acc.rejectedCount += 1;
       else if (row.status === 'revoked') acc.revokedCount += 1;
+
+      if ((row as { attendance?: string }).attendance === 'declined') {
+        acc.declinedCount += 1;
+      } else {
+        acc.attendingCount += 1;
+      }
       return acc;
     },
     {
@@ -41,6 +49,8 @@ export async function getDashboardStatsAction(): Promise<DashboardStats> {
       approvedCount: 0,
       rejectedCount: 0,
       revokedCount: 0,
+      attendingCount: 0,
+      declinedCount: 0,
     }
   );
 
@@ -54,6 +64,7 @@ export async function getGuestsAction(filter?: {
   status?: string;
   source?: string;
   search?: string;
+  attendance?: string;
 }): Promise<Guest[]> {
   const supabase = createAdminClient();
 
@@ -79,7 +90,16 @@ export async function getGuestsAction(filter?: {
     return [];
   }
 
-  return (data as Guest[]) || [];
+  let results = (data as Guest[]) || [];
+
+  if (filter?.attendance && filter.attendance !== 'all') {
+    results = results.filter((g) => {
+      const gAttendance = g.attendance || (g.status === 'rejected' ? 'declined' : 'attending');
+      return gAttendance === filter.attendance;
+    });
+  }
+
+  return results;
 }
 
 /**
@@ -348,6 +368,64 @@ export async function revokeGuestAction(id: string): Promise<ApiResponse> {
 }
 
 /**
+ * Reactivate Revoked RSVP
+ */
+export async function reactivateGuestAction(id: string): Promise<ApiResponse> {
+  try {
+    const supabase = createAdminClient();
+
+    const { data: guest, error: fetchErr } = await supabase
+      .from('guests')
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (fetchErr || !guest) {
+      return { success: false, error: 'Guest not found.' };
+    }
+
+    if (guest.status !== 'revoked') {
+      return { success: false, error: 'Only revoked invitations can be reactivated.' };
+    }
+
+    let assignedGuestId = guest.guest_id;
+    if (!assignedGuestId) {
+      const { data: nextIdData } = await supabase.rpc('generate_next_guest_id');
+      assignedGuestId = nextIdData || `FF60-${Date.now().toString().slice(-4)}`;
+    }
+
+    const qrPayload = guest.qr_payload || createQRPayload(assignedGuestId, guest.full_name);
+
+    const now = new Date().toISOString();
+    const { error: updateError } = await supabase
+      .from('guests')
+      .update({
+        status: 'approved',
+        guest_id: assignedGuestId,
+        qr_payload: qrPayload,
+        revoked_at: null,
+        approved_at: now,
+      })
+      .eq('id', id);
+
+    if (updateError) {
+      return { success: false, error: 'Failed to reactivate invitation.' };
+    }
+
+    revalidatePath('/admin');
+    revalidatePath('/admin/guests');
+    revalidatePath('/admin/pending');
+    return { success: true, message: `Invitation for ${guest.full_name} has been reactivated.` };
+  } catch (err) {
+    console.error('reactivateGuestAction error:', err);
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : 'An unexpected error occurred during reactivation.',
+    };
+  }
+}
+
+/**
  * Resend Ticket
  */
 export async function resendTicketAction(id: string): Promise<ApiResponse> {
@@ -527,6 +605,7 @@ export async function exportGuestsCsvAction(filter?: {
   status?: string;
   source?: string;
   search?: string;
+  attendance?: string;
 }): Promise<string> {
   const guests = await getGuestsAction(filter);
 
@@ -535,6 +614,7 @@ export async function exportGuestsCsvAction(filter?: {
     'Full Name',
     'Email',
     'Phone',
+    'Attendance Response',
     'Status',
     'Source',
     'Created At',
@@ -555,6 +635,7 @@ export async function exportGuestsCsvAction(filter?: {
       escapeCsv(g.full_name),
       escapeCsv(g.email),
       escapeCsv(g.phone),
+      escapeCsv(g.attendance === 'declined' ? "Sorry, I can't make it" : 'Yes, I will be there'),
       escapeCsv(g.status),
       escapeCsv(g.source),
       escapeCsv(g.created_at),

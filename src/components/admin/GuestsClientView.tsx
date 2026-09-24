@@ -9,6 +9,7 @@ export const GuestsClientView: React.FC<{ initialGuests: Guest[] }> = ({ initial
   const [guests, setGuests] = useState<Guest[]>(initialGuests);
   const [statusFilter, setStatusFilter] = useState('all');
   const [sourceFilter, setSourceFilter] = useState('all');
+  const [attendanceFilter, setAttendanceFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isExporting, setIsExporting] = useState(false);
 
@@ -16,6 +17,7 @@ export const GuestsClientView: React.FC<{ initialGuests: Guest[] }> = ({ initial
     const data = await getGuestsAction({
       status: statusFilter,
       source: sourceFilter,
+      attendance: attendanceFilter,
       search: searchQuery,
     });
     setGuests(data);
@@ -23,7 +25,7 @@ export const GuestsClientView: React.FC<{ initialGuests: Guest[] }> = ({ initial
 
   useEffect(() => {
     fetchFilteredGuests();
-  }, [statusFilter, sourceFilter]);
+  }, [statusFilter, sourceFilter, attendanceFilter]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,6 +38,7 @@ export const GuestsClientView: React.FC<{ initialGuests: Guest[] }> = ({ initial
       const csvString = await exportGuestsCsvAction({
         status: statusFilter,
         source: sourceFilter,
+        attendance: attendanceFilter,
         search: searchQuery,
       });
 
@@ -88,6 +91,22 @@ export const GuestsClientView: React.FC<{ initialGuests: Guest[] }> = ({ initial
         </form>
 
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div>
+            <label style={{ fontSize: '11px', textTransform: 'uppercase', marginRight: '6px', color: 'var(--color-text-muted)' }}>
+              Response:
+            </label>
+            <select
+              value={attendanceFilter}
+              onChange={(e) => setAttendanceFilter(e.target.value)}
+              className="form-input"
+              style={{ padding: '8px 12px', fontSize: '13px', width: 'auto' }}
+            >
+              <option value="all">All Responses</option>
+              <option value="attending">Attending (Yes)</option>
+              <option value="declined">Declined (No)</option>
+            </select>
+          </div>
+
           <div>
             <label style={{ fontSize: '11px', textTransform: 'uppercase', marginRight: '6px', color: 'var(--color-text-muted)' }}>
               Status:

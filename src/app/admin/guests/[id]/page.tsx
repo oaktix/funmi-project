@@ -64,6 +64,15 @@ export default async function GuestDetailPage({ params }: { params: Promise<{ id
 
             <div>
               <span style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
+                Attendance Response
+              </span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: guest.attendance === 'declined' ? 'var(--color-status-rejected)' : 'var(--color-emerald)' }}>
+                {guest.attendance === 'declined' ? "✕ Sorry, I can't make it" : "✓ Yes, I will be there"}
+              </span>
+            </div>
+
+            <div>
+              <span style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
                 Source
               </span>
               <span style={{ textTransform: 'uppercase', fontSize: '13px', fontWeight: 600 }}>
