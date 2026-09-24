@@ -1,11 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
+import { createBrowserClient as createSsrBrowserClient } from '@supabase/ssr';
 
-// Browser / Public Client (Respects RLS)
+// Browser / Public Client (Persists session to cookies for SSR & Server Actions)
 export function createBrowserClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
-  return createClient(supabaseUrl, supabaseAnonKey);
+  return createSsrBrowserClient(supabaseUrl, supabaseAnonKey);
 }
 
 // Server Admin Client (Uses Service Role Key - strictly server-side)

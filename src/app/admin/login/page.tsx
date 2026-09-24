@@ -35,8 +35,7 @@ export default function AdminLoginPage() {
         }
         setErrorMsg(error.message);
       } else if (data.session) {
-        router.push('/admin');
-        router.refresh();
+        window.location.href = '/admin';
       }
     } catch {
       setErrorMsg('Failed to sign in. Please verify your credentials.');
