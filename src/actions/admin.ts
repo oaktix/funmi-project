@@ -116,265 +116,310 @@ export async function getGuestByIdAction(idOrGuestId: string): Promise<Guest | n
  * 6. Send transactional email via Resend with attached PDF
  */
 export async function approveGuestAction(id: string): Promise<ApiResponse> {
-  const supabase = createAdminClient();
+  try {
+    const supabase = createAdminClient();
 
-  // 1. Fetch current record
-  const { data: guest, error: fetchErr } = await supabase
-    .from('guests')
-    .select('*')
-    .eq('id', id)
-    .single();
+    // 1. Fetch current record
+    const { data: guest, error: fetchErr } = await supabase
+      .from('guests')
+      .select('*')
+      .eq('id', id)
+      .single();
 
-  if (fetchErr || !guest) {
-    return { success: false, error: 'Guest not found.' };
-  }
-
-  // Idempotency check: if already approved, do not recreate Guest ID or double charge
-  if (guest.status === 'approved') {
-    return {
-      success: true,
-      message: `Guest ${guest.full_name} is already approved with ID ${guest.guest_id}.`,
-    };
-  }
-
-  if (guest.status !== 'pending') {
-    return {
-      success: false,
-      error: `Cannot approve guest with current status "${guest.status}".`,
-    };
-  }
-
-  // 2. Generate sequential Guest ID safely using DB sequence or fallback
-  let assignedGuestId = guest.guest_id;
-  if (!assignedGuestId) {
-    const { data: nextIdData, error: seqError } = await supabase.rpc('generate_next_guest_id');
-    if (!seqError && nextIdData) {
-      assignedGuestId = nextIdData;
-    } else {
-      // Safe fallback if function isn't yet migrated
-      const countRes = await supabase.from('guests').select('id', { count: 'exact' });
-      const num = (countRes.count || 0) + 1;
-      assignedGuestId = `FF60-${String(num).padStart(4, '0')}`;
+    if (fetchErr || !guest) {
+      return { success: false, error: 'Guest not found.' };
     }
-  }
 
-  // 3. Generate QR Payload & PDF Ticket
-  const qrPayload = createQRPayload(assignedGuestId, guest.full_name);
-  const pdfBytes = await generateTicketPdf({
-    guestId: assignedGuestId,
-    guestName: guest.full_name,
-    qrPayload,
-  });
+    // Idempotency check: if already approved, do not recreate Guest ID or double charge
+    if (guest.status === 'approved') {
+      return {
+        success: true,
+        message: `Guest ${guest.full_name} is already approved with ID ${guest.guest_id}.`,
+      };
+    }
 
-  // 4. Store PDF Ticket in Supabase Storage
-  const ticketFileName = `${assignedGuestId}.pdf`;
-  const { error: storageError } = await supabase.storage
-    .from('tickets')
-    .upload(ticketFileName, pdfBytes, {
-      contentType: 'application/pdf',
-      upsert: true,
+    if (guest.status !== 'pending') {
+      return {
+        success: false,
+        error: `Cannot approve guest with current status "${guest.status}".`,
+      };
+    }
+
+    // 2. Generate sequential Guest ID safely using DB sequence or fallback
+    let assignedGuestId = guest.guest_id;
+    if (!assignedGuestId) {
+      const { data: nextIdData, error: seqError } = await supabase.rpc('generate_next_guest_id');
+      if (!seqError && nextIdData) {
+        assignedGuestId = nextIdData;
+      } else {
+        // Safe fallback if function isn't yet migrated
+        const countRes = await supabase.from('guests').select('id', { count: 'exact' });
+        const num = (countRes.count || 0) + 1;
+        assignedGuestId = `FF60-${String(num).padStart(4, '0')}`;
+      }
+    }
+
+    // 3. Generate QR Payload & PDF Ticket
+    const qrPayload = createQRPayload(assignedGuestId, guest.full_name);
+    const pdfBytes = await generateTicketPdf({
+      guestId: assignedGuestId,
+      guestName: guest.full_name,
+      qrPayload,
     });
 
-  if (storageError) {
-    console.warn('Storage upload notice (bucket may need creation):', storageError.message);
-  }
+    const pdfBuffer = Buffer.from(pdfBytes);
 
-  // 5. Update Guest Status in Database
-  const now = new Date().toISOString();
-  const { error: updateError } = await supabase
-    .from('guests')
-    .update({
-      guest_id: assignedGuestId,
-      status: 'approved',
-      qr_payload: qrPayload,
-      ticket_path: ticketFileName,
-      approved_at: now,
-    })
-    .eq('id', id);
+    // 4. Store PDF Ticket in Supabase Storage
+    const ticketFileName = `${assignedGuestId}.pdf`;
+    try {
+      const { error: storageError } = await supabase.storage
+        .from('tickets')
+        .upload(ticketFileName, pdfBuffer, {
+          contentType: 'application/pdf',
+          upsert: true,
+        });
 
-  if (updateError) {
-    console.error('Failed to update guest approval state:', updateError);
-    return { success: false, error: 'Database update failed during approval.' };
-  }
+      if (storageError) {
+        console.warn('Storage upload notice (bucket may need creation):', storageError.message);
+      }
+    } catch (storageErr) {
+      console.warn('Storage upload notice:', storageErr);
+    }
 
-  // 6. Send Approval Email with PDF ticket attachment
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-  const ticketPageUrl = `${appUrl}/ticket/${assignedGuestId}`;
+    // 5. Update Guest Status in Database
+    const now = new Date().toISOString();
+    const { error: updateError } = await supabase
+      .from('guests')
+      .update({
+        guest_id: assignedGuestId,
+        status: 'approved',
+        qr_payload: qrPayload,
+        ticket_path: ticketFileName,
+        approved_at: now,
+      })
+      .eq('id', id);
 
-  const emailResult = await sendApprovalEmail({
-    toEmail: guest.email,
-    guestName: guest.full_name,
-    guestId: assignedGuestId,
-    ticketPdfBuffer: Buffer.from(pdfBytes),
-    ticketPageUrl,
-  });
+    if (updateError) {
+      console.error('Failed to update guest approval state:', updateError);
+      return { success: false, error: 'Database update failed during approval.' };
+    }
 
-  if (!emailResult.success) {
-    // Record email failure but keep approval intact
+    // 6. Send Approval Email with PDF ticket attachment
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+    const ticketPageUrl = `${appUrl}/ticket/${assignedGuestId}`;
+
+    const emailResult = await sendApprovalEmail({
+      toEmail: guest.email,
+      guestName: guest.full_name,
+      guestId: assignedGuestId,
+      ticketPdfBuffer: pdfBuffer,
+      ticketPageUrl,
+    });
+
+    if (!emailResult.success) {
+      // Record email failure but keep approval intact
+      await supabase
+        .from('guests')
+        .update({
+          email_error: emailResult.error || 'Email dispatch failed',
+        })
+        .eq('id', id);
+
+      revalidatePath('/admin');
+      revalidatePath('/admin/guests');
+      revalidatePath('/admin/pending');
+      return {
+        success: true,
+        message: `Guest approved (ID: ${assignedGuestId}), but email delivery reported: ${emailResult.error}`,
+      };
+    }
+
+    // Record successful email timestamp
     await supabase
       .from('guests')
       .update({
-        email_error: emailResult.error || 'Email dispatch failed',
+        last_email_sent_at: new Date().toISOString(),
+        email_error: null,
       })
       .eq('id', id);
 
     revalidatePath('/admin');
     revalidatePath('/admin/guests');
+    revalidatePath('/admin/pending');
     return {
       success: true,
-      message: `Guest approved (ID: ${assignedGuestId}), but email delivery reported: ${emailResult.error}`,
+      message: `Guest ${guest.full_name} approved and ticket sent via email.`,
+    };
+  } catch (err) {
+    console.error('approveGuestAction error:', err);
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : 'An unexpected error occurred during approval.',
     };
   }
-
-  // Record successful email timestamp
-  await supabase
-    .from('guests')
-    .update({
-      last_email_sent_at: new Date().toISOString(),
-      email_error: null,
-    })
-    .eq('id', id);
-
-  revalidatePath('/admin');
-  revalidatePath('/admin/guests');
-  return {
-    success: true,
-    message: `Guest ${guest.full_name} approved and ticket sent via email.`,
-  };
 }
 
 /**
  * Reject RSVP
  */
 export async function rejectGuestAction(id: string): Promise<ApiResponse> {
-  const supabase = createAdminClient();
+  try {
+    const supabase = createAdminClient();
 
-  const { data: guest, error: fetchErr } = await supabase
-    .from('guests')
-    .select('id, full_name, status')
-    .eq('id', id)
-    .single();
+    const { data: guest, error: fetchErr } = await supabase
+      .from('guests')
+      .select('id, full_name, status')
+      .eq('id', id)
+      .single();
 
-  if (fetchErr || !guest) {
-    return { success: false, error: 'Guest not found.' };
+    if (fetchErr || !guest) {
+      return { success: false, error: 'Guest not found.' };
+    }
+
+    if (guest.status !== 'pending') {
+      return { success: false, error: 'Only pending RSVPs can be rejected.' };
+    }
+
+    const { error: updateError } = await supabase
+      .from('guests')
+      .update({
+        status: 'rejected',
+        rejected_at: new Date().toISOString(),
+      })
+      .eq('id', id);
+
+    if (updateError) {
+      return { success: false, error: 'Failed to update RSVP status.' };
+    }
+
+    revalidatePath('/admin');
+    revalidatePath('/admin/guests');
+    revalidatePath('/admin/pending');
+    return { success: true, message: `RSVP from ${guest.full_name} has been rejected.` };
+  } catch (err) {
+    console.error('rejectGuestAction error:', err);
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : 'An unexpected error occurred during rejection.',
+    };
   }
-
-  if (guest.status !== 'pending') {
-    return { success: false, error: 'Only pending RSVPs can be rejected.' };
-  }
-
-  const { error: updateError } = await supabase
-    .from('guests')
-    .update({
-      status: 'rejected',
-      rejected_at: new Date().toISOString(),
-    })
-    .eq('id', id);
-
-  if (updateError) {
-    return { success: false, error: 'Failed to update RSVP status.' };
-  }
-
-  revalidatePath('/admin');
-  revalidatePath('/admin/guests');
-  return { success: true, message: `RSVP from ${guest.full_name} has been rejected.` };
 }
 
 /**
  * Revoke Invitation
  */
 export async function revokeGuestAction(id: string): Promise<ApiResponse> {
-  const supabase = createAdminClient();
+  try {
+    const supabase = createAdminClient();
 
-  const { data: guest, error: fetchErr } = await supabase
-    .from('guests')
-    .select('id, full_name, status')
-    .eq('id', id)
-    .single();
+    const { data: guest, error: fetchErr } = await supabase
+      .from('guests')
+      .select('id, full_name, status')
+      .eq('id', id)
+      .single();
 
-  if (fetchErr || !guest) {
-    return { success: false, error: 'Guest not found.' };
+    if (fetchErr || !guest) {
+      return { success: false, error: 'Guest not found.' };
+    }
+
+    const { error: updateError } = await supabase
+      .from('guests')
+      .update({
+        status: 'revoked',
+        revoked_at: new Date().toISOString(),
+      })
+      .eq('id', id);
+
+    if (updateError) {
+      return { success: false, error: 'Failed to revoke invitation.' };
+    }
+
+    revalidatePath('/admin');
+    revalidatePath('/admin/guests');
+    revalidatePath('/admin/pending');
+    return { success: true, message: `Invitation for ${guest.full_name} has been revoked.` };
+  } catch (err) {
+    console.error('revokeGuestAction error:', err);
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : 'An unexpected error occurred during revocation.',
+    };
   }
-
-  const { error: updateError } = await supabase
-    .from('guests')
-    .update({
-      status: 'revoked',
-      revoked_at: new Date().toISOString(),
-    })
-    .eq('id', id);
-
-  if (updateError) {
-    return { success: false, error: 'Failed to revoke invitation.' };
-  }
-
-  revalidatePath('/admin');
-  revalidatePath('/admin/guests');
-  return { success: true, message: `Invitation for ${guest.full_name} has been revoked.` };
 }
 
 /**
  * Resend Ticket
  */
 export async function resendTicketAction(id: string): Promise<ApiResponse> {
-  const supabase = createAdminClient();
+  try {
+    const supabase = createAdminClient();
 
-  const { data: guest, error: fetchErr } = await supabase
-    .from('guests')
-    .select('*')
-    .eq('id', id)
-    .single();
+    const { data: guest, error: fetchErr } = await supabase
+      .from('guests')
+      .select('*')
+      .eq('id', id)
+      .single();
 
-  if (fetchErr || !guest) {
-    return { success: false, error: 'Guest not found.' };
-  }
+    if (fetchErr || !guest) {
+      return { success: false, error: 'Guest not found.' };
+    }
 
-  if (guest.status !== 'approved' || !guest.guest_id) {
-    return { success: false, error: 'Only approved guests with assigned Guest IDs can receive tickets.' };
-  }
+    if (guest.status !== 'approved' || !guest.guest_id) {
+      return { success: false, error: 'Only approved guests with assigned Guest IDs can receive tickets.' };
+    }
 
-  // Reuse existing QR payload & generate or retrieve PDF
-  const qrPayload = guest.qr_payload || createQRPayload(guest.guest_id, guest.full_name);
-  const pdfBytes = await generateTicketPdf({
-    guestId: guest.guest_id,
-    guestName: guest.full_name,
-    qrPayload,
-  });
+    // Reuse existing QR payload & generate or retrieve PDF
+    const qrPayload = guest.qr_payload || createQRPayload(guest.guest_id, guest.full_name);
+    const pdfBytes = await generateTicketPdf({
+      guestId: guest.guest_id,
+      guestName: guest.full_name,
+      qrPayload,
+    });
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-  const ticketPageUrl = `${appUrl}/ticket/${guest.guest_id}`;
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+    const ticketPageUrl = `${appUrl}/ticket/${guest.guest_id}`;
 
-  const emailResult = await sendApprovalEmail({
-    toEmail: guest.email,
-    guestName: guest.full_name,
-    guestId: guest.guest_id,
-    ticketPdfBuffer: Buffer.from(pdfBytes),
-    ticketPageUrl,
-  });
+    const emailResult = await sendApprovalEmail({
+      toEmail: guest.email,
+      guestName: guest.full_name,
+      guestId: guest.guest_id,
+      ticketPdfBuffer: Buffer.from(pdfBytes),
+      ticketPageUrl,
+    });
 
-  if (!emailResult.success) {
+    if (!emailResult.success) {
+      await supabase
+        .from('guests')
+        .update({
+          email_error: emailResult.error || 'Resend email failed',
+        })
+        .eq('id', id);
+
+      return {
+        success: false,
+        error: `Could not send email: ${emailResult.error}`,
+      };
+    }
+
     await supabase
       .from('guests')
       .update({
-        email_error: emailResult.error || 'Resend email failed',
+        last_email_sent_at: new Date().toISOString(),
+        email_error: null,
       })
       .eq('id', id);
 
+    revalidatePath('/admin');
+    revalidatePath('/admin/guests');
+    revalidatePath('/admin/pending');
+    return { success: true, message: `Ticket sent successfully to ${guest.email}.` };
+  } catch (err) {
+    console.error('resendTicketAction error:', err);
     return {
       success: false,
-      error: `Could not send email: ${emailResult.error}`,
+      error: err instanceof Error ? err.message : 'An unexpected error occurred while resending ticket.',
     };
   }
-
-  await supabase
-    .from('guests')
-    .update({
-      last_email_sent_at: new Date().toISOString(),
-      email_error: null,
-    })
-    .eq('id', id);
-
-  return { success: true, message: `Ticket sent successfully to ${guest.email}.` };
 }
 
 /**

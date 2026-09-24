@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Guest } from '@/types/guest';
 import {
   approveGuestAction,
@@ -16,56 +17,112 @@ interface GuestTableProps {
 }
 
 export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => {
+  const router = useRouter();
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const handleApprove = async (guest: Guest) => {
-    if (!confirm(`Approve invitation for ${guest.full_name}?`)) return;
-    setProcessingId(guest.id);
-    setActionMessage(null);
+    try {
+      if (typeof window !== 'undefined' && window.confirm) {
+        const ok = window.confirm(`Approve invitation for ${guest.full_name}?`);
+        if (!ok) return;
+      }
+    } catch {
+      // Continue if confirm dialog was dismissed
+    }
 
-    const res = await approveGuestAction(guest.id);
-    setProcessingId(null);
-    if (res.success) {
-      setActionMessage(res.message || 'Guest approved successfully.');
-      if (onRefresh) onRefresh();
-    } else {
-      alert(`Approval error: ${res.error}`);
+    setProcessingId(guest.id);
+    setActionMessage('Approving guest and generating invitation ticket...');
+
+    try {
+      console.log('Calling approveGuestAction for:', guest.id, guest.full_name);
+      const res = await approveGuestAction(guest.id);
+      console.log('approveGuestAction result:', res);
+
+      if (res.success) {
+        setActionMessage(res.message || 'Guest approved successfully.');
+        if (onRefresh) onRefresh();
+        router.refresh();
+      } else {
+        const errText = res.error || 'Failed to approve guest.';
+        setActionMessage(`Approval error: ${errText}`);
+        alert(`Approval error: ${errText}`);
+      }
+    } catch (err) {
+      console.error('Approval client exception:', err);
+      const msg = err instanceof Error ? err.message : 'Approval request failed.';
+      setActionMessage(`Error: ${msg}`);
+      alert(`Error: ${msg}`);
+    } finally {
+      setProcessingId(null);
     }
   };
 
   const handleReject = async (guest: Guest) => {
-    if (!confirm(`Reject RSVP from ${guest.full_name}?`)) return;
+    try {
+      if (typeof window !== 'undefined' && window.confirm) {
+        const ok = window.confirm(`Reject RSVP from ${guest.full_name}?`);
+        if (!ok) return;
+      }
+    } catch {
+      // ignore
+    }
+
     setProcessingId(guest.id);
     setActionMessage(null);
 
-    const res = await rejectGuestAction(guest.id);
-    setProcessingId(null);
-    if (res.success) {
-      setActionMessage(res.message || 'RSVP rejected.');
-      if (onRefresh) onRefresh();
-    } else {
-      alert(`Rejection error: ${res.error}`);
+    try {
+      const res = await rejectGuestAction(guest.id);
+      if (res.success) {
+        setActionMessage(res.message || 'RSVP rejected.');
+        if (onRefresh) onRefresh();
+        router.refresh();
+      } else {
+        const errText = res.error || 'Failed to reject RSVP.';
+        setActionMessage(`Rejection error: ${errText}`);
+        alert(`Rejection error: ${errText}`);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Rejection request failed.';
+      setActionMessage(`Error: ${msg}`);
+      alert(`Error: ${msg}`);
+    } finally {
+      setProcessingId(null);
     }
   };
 
   const handleRevoke = async (guest: Guest) => {
-    if (
-      !confirm(
-        `Revoke invitation for ${guest.full_name}? Their ticket URL and access will be invalidated.`
-      )
-    )
-      return;
+    try {
+      if (typeof window !== 'undefined' && window.confirm) {
+        const ok = window.confirm(
+          `Revoke invitation for ${guest.full_name}? Their ticket URL and access will be invalidated.`
+        );
+        if (!ok) return;
+      }
+    } catch {
+      // ignore
+    }
+
     setProcessingId(guest.id);
     setActionMessage(null);
 
-    const res = await revokeGuestAction(guest.id);
-    setProcessingId(null);
-    if (res.success) {
-      setActionMessage(res.message || 'Invitation revoked.');
-      if (onRefresh) onRefresh();
-    } else {
-      alert(`Revocation error: ${res.error}`);
+    try {
+      const res = await revokeGuestAction(guest.id);
+      if (res.success) {
+        setActionMessage(res.message || 'Invitation revoked.');
+        if (onRefresh) onRefresh();
+        router.refresh();
+      } else {
+        const errText = res.error || 'Failed to revoke invitation.';
+        setActionMessage(`Revocation error: ${errText}`);
+        alert(`Revocation error: ${errText}`);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Revocation request failed.';
+      setActionMessage(`Error: ${msg}`);
+      alert(`Error: ${msg}`);
+    } finally {
+      setProcessingId(null);
     }
   };
 
@@ -73,12 +130,22 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
     setProcessingId(guest.id);
     setActionMessage('Sending ticket via Resend...');
 
-    const res = await resendTicketAction(guest.id);
-    setProcessingId(null);
-    if (res.success) {
-      setActionMessage(res.message || 'Ticket resent successfully.');
-    } else {
-      alert(`Resend error: ${res.error}`);
+    try {
+      const res = await resendTicketAction(guest.id);
+      if (res.success) {
+        setActionMessage(res.message || 'Ticket resent successfully.');
+        router.refresh();
+      } else {
+        const errText = res.error || 'Failed to resend ticket.';
+        setActionMessage(`Resend error: ${errText}`);
+        alert(`Resend error: ${errText}`);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Resend request failed.';
+      setActionMessage(`Error: ${msg}`);
+      alert(`Error: ${msg}`);
+    } finally {
+      setProcessingId(null);
     }
   };
 
@@ -105,11 +172,18 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
         <div
           style={{
             padding: '12px 18px',
-            backgroundColor: 'var(--color-status-approved-bg)',
-            border: '1px solid #B8D6C9',
-            color: 'var(--color-emerald)',
+            backgroundColor: actionMessage.toLowerCase().includes('error')
+              ? 'var(--color-status-rejected-bg)'
+              : 'var(--color-status-approved-bg)',
+            border: actionMessage.toLowerCase().includes('error')
+              ? '1px solid #E4BABA'
+              : '1px solid #B8D6C9',
+            color: actionMessage.toLowerCase().includes('error')
+              ? 'var(--color-status-rejected)'
+              : 'var(--color-emerald)',
             fontSize: '13px',
             marginBottom: '16px',
+            fontWeight: 500,
           }}
         >
           {actionMessage}
