@@ -1,0 +1,270 @@
+/* Centralized Design Token System - Fabulous Funmi @ 60 */
+:root {
+  /* Primary Brand Colors */
+  --color-emerald: #145A45;
+  --color-emerald-dark: #0E3F30;
+  --color-emerald-light: #1E6B53;
+  --color-emerald-soft: #E8F0EC;
+
+  /* Surfaces */
+  --color-ivory: #F7F2E8;
+  --color-ivory-light: #FDFBF7;
+  --color-ivory-muted: #EBE4D5;
+  --color-ivory-card: #FFFFFF;
+
+  /* Typographic Ink */
+  --color-text-dark: #171A17;
+  --color-text-muted: #60665F;
+  --color-text-light: #8E948D;
+
+  /* Restrained Accents & Hairlines */
+  --color-border-subtle: #D9D2C3;
+  --color-border-emerald: #145A45;
+  --color-gold: #C5A059;
+
+  /* Status Colors (Solid, restrained tones - no neon) */
+  --color-status-pending: #8C6D1F;
+  --color-status-pending-bg: #FAF5E8;
+  --color-status-approved: #145A45;
+  --color-status-approved-bg: #EAF3EF;
+  --color-status-rejected: #8C2B2B;
+  --color-status-rejected-bg: #F9EBEB;
+  --color-status-revoked: #5C625B;
+  --color-status-revoked-bg: #EFEFEF;
+
+  /* Fonts */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Geometry - Restrained borders, no excessive roundness */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-text-dark);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-ivory);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-emerald);
+}
+
+p {
+  color: var(--color-text-dark);
+}
+
+a {
+  color: var(--color-emerald);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+a:hover {
+  color: var(--color-emerald-dark);
+}
+
+/* Restrained Primary Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background-color: var(--color-emerald);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid var(--color-emerald);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-emerald-dark);
+  color: var(--color-ivory);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  background-color: transparent;
+  color: var(--color-emerald);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid var(--color-emerald);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-emerald);
+  color: var(--color-ivory);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Editorial Frame Container */
+.editorial-frame {
+  border: 1px solid var(--color-emerald);
+  padding: 8px;
+  background-color: transparent;
+}
+
+.editorial-frame-inner {
+  border: 1px solid var(--color-gold);
+  padding: 32px;
+  background-color: var(--color-ivory-light);
+}
+
+/* Restrained Table Layout */
+.data-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-subtle);
+  background-color: #FFFFFF;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.data-table th {
+  background-color: var(--color-ivory-muted);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.data-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-dark);
+}
+
+.data-table tr:hover {
+  background-color: var(--color-ivory-light);
+}
+
+/* Status Badges - Restrained square boxes, NO pill badges */
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-xs);
+}
+
+.status-pending {
+  background-color: var(--color-status-pending-bg);
+  color: var(--color-status-pending);
+  border: 1px solid #D8C79D;
+}
+
+.status-approved {
+  background-color: var(--color-status-approved-bg);
+  color: var(--color-status-approved);
+  border: 1px solid #B8D6C9;
+}
+
+.status-rejected {
+  background-color: var(--color-status-rejected-bg);
+  color: var(--color-status-rejected);
+  border: 1px solid #E4BABA;
+}
+
+.status-revoked {
+  background-color: var(--color-status-revoked-bg);
+  color: var(--color-status-revoked);
+  border: 1px solid #CCD0CC;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-dark);
+  transition: border-color 150ms ease-out;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-emerald);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-light);
+}
