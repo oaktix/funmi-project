@@ -1,11 +1,27 @@
 import React from 'react';
 
 export const Gallery: React.FC = () => {
-  // Editorial frames ready for actual photos of celebrations and milestones
-  const placeholders = [
-    { title: 'Grace & Thanksgiving', subtitle: 'Moments of Joy' },
-    { title: 'Family & Friendship', subtitle: 'Enduring Bonds' },
-    { title: 'Celebration & Elegance', subtitle: 'A Golden Journey' },
+  const images = [
+    {
+      src: '/Funmi2.jpg',
+      title: 'Grace & Thanksgiving',
+      subtitle: 'Joyful in coral lace and royal composure',
+    },
+    {
+      src: '/Funmi3.jpg',
+      title: 'Radiance & Warmth',
+      subtitle: 'Celebrating with cherished friends and family',
+    },
+    {
+      src: '/Funmi4.jpg',
+      title: 'Elegance in White',
+      subtitle: 'A journey adorned in dignity and grace',
+    },
+    {
+      src: '/Funmi5.jpg',
+      title: 'Cherished Moments',
+      subtitle: 'Smiling through decades of enduring blessings',
+    },
   ];
 
   return (
@@ -13,7 +29,7 @@ export const Gallery: React.FC = () => {
       id="gallery"
       style={{
         padding: '70px 24px',
-        maxWidth: '960px',
+        maxWidth: '1000px',
         margin: '0 auto',
         textAlign: 'center',
       }}
@@ -39,38 +55,52 @@ export const Gallery: React.FC = () => {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '24px',
         }}
       >
-        {placeholders.map((item, index) => (
+        {images.map((item, index) => (
           <div
             key={index}
             style={{
-              border: '1px solid var(--color-border-subtle)',
-              backgroundColor: 'var(--color-ivory-light)',
-              padding: '16px',
+              border: '1px solid var(--color-emerald)',
+              backgroundColor: '#FFFFFF',
+              padding: '8px',
+              boxShadow: '0 8px 24px rgba(20, 90, 69, 0.06)',
+              display: 'flex',
+              flexDirection: 'column',
             }}
           >
             <div
               style={{
-                height: '220px',
-                backgroundColor: '#EBE4D5',
-                border: '1px dashed var(--color-border-subtle)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
-                padding: '20px',
+                position: 'relative',
+                width: '100%',
+                height: '320px',
+                overflow: 'hidden',
+                border: '1px solid var(--color-gold)',
+                backgroundColor: 'var(--color-ivory-light)',
               }}
             >
+              <img
+                src={item.src}
+                alt={item.title}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                  transition: 'transform 0.4s ease',
+                }}
+              />
+            </div>
+            <div style={{ padding: '16px 8px 8px 8px', textAlign: 'center' }}>
               <div
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: '16px',
                   fontWeight: 600,
                   color: 'var(--color-emerald)',
-                  marginBottom: '6px',
+                  marginBottom: '4px',
                 }}
               >
                 {item.title}

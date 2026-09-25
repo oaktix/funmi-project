@@ -61,6 +61,56 @@ export const Hero: React.FC = () => {
           }}
         />
 
+        {/* Hero Portrait - Funmi1 */}
+        <div
+          style={{
+            maxWidth: '380px',
+            margin: '0 auto 36px auto',
+            position: 'relative',
+          }}
+        >
+          <div
+            style={{
+              padding: '8px',
+              border: '1px solid var(--color-emerald)',
+              backgroundColor: '#FFFFFF',
+              boxShadow: '0 12px 30px rgba(20, 90, 69, 0.08)',
+            }}
+          >
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                aspectRatio: '3/4',
+                overflow: 'hidden',
+                border: '1px solid var(--color-gold)',
+              }}
+            >
+              <img
+                src={EVENT_CONFIG.heroImage}
+                alt={EVENT_CONFIG.celebrantName}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+            </div>
+          </div>
+          <p
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontStyle: 'italic',
+              fontSize: '13px',
+              color: 'var(--color-text-muted)',
+              marginTop: '10px',
+            }}
+          >
+            {EVENT_CONFIG.celebrantName}
+          </p>
+        </div>
+
         <p
           style={{
             fontSize: '15px',

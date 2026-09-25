@@ -37,7 +37,7 @@ export const LocationSection: React.FC = () => {
       </h2>
 
       <p style={{ fontSize: '15px', color: 'var(--color-text-muted)', marginBottom: '32px', maxWidth: '600px', margin: '0 auto 32px auto' }}>
-        The International Conference Centre is conveniently situated beside the University of Ibadan Second Gate, Ibadan, Oyo State.
+        {EVENT_CONFIG.venueName} is conveniently situated {EVENT_CONFIG.venueAddress}.
       </p>
 
       {/* Map Container */}
@@ -50,7 +50,7 @@ export const LocationSection: React.FC = () => {
         }}
       >
         <iframe
-          title="International Conference Centre Ibadan OpenStreetMap"
+          title={`${EVENT_CONFIG.venueName} OpenStreetMap`}
           width="100%"
           height="380"
           frameBorder="0"

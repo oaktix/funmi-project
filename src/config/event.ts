@@ -36,15 +36,15 @@ export const EVENT_CONFIG: EventConfig = {
   date: "January 27, 2027",
   time: "12:00 PM WAT",
   isoDateTime: "2027-01-27T12:00:00+01:00",
-  venueName: "International Conference Centre Ibadan",
-  venueAddress: "Beside University of Ibadan Second Gate, UI, Ibadan",
+  venueName: "Le Ville Event Centre",
+  venueAddress: "Opposite Eleyele Police Headquarters, Eleyele, Ibadan",
   coordinates: {
-    lat: 7.4475,
-    lng: 3.8967,
+    lat: 7.4082,
+    lng: 3.868,
   },
   // OpenStreetMap directions URL
   directionsUrl:
-    "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=%3B7.4475%2C3.8967",
+    "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=%3B7.4082%2C3.8680",
   theme: {
     emerald: "#145A45",
     emeraldDark: "#0E3F30",
@@ -56,7 +56,7 @@ export const EVENT_CONFIG: EventConfig = {
     borderMuted: "#D6CEBF",
     goldAccent: "#C5A059",
   },
-  heroImage: "/images/celebrant-portrait.jpg",
+  heroImage: "/Funmi1.jpg",
 };
 
 export const CELEBRATION_COPY = {

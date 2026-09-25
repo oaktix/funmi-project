@@ -17,11 +17,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Fabulous Funmi @ 60 | Funmilayo Ogunbanwo's 60th Birthday",
   description:
-    "Official invitation and RSVP platform for Funmilayo Ogunbanwo's 60th birthday celebration on January 27, 2027, at International Conference Centre Ibadan.",
+    "Official invitation and RSVP platform for Funmilayo Ogunbanwo's 60th birthday celebration on January 27, 2027, at Le Ville Event Centre, Opposite Eleyele Police Headquarters, Eleyele, Ibadan.",
   openGraph: {
     title: "Fabulous Funmi @ 60 | Funmilayo Ogunbanwo's 60th Birthday",
     description:
-      "Join us to celebrate six decades of grace, love, and life. January 27, 2027, International Conference Centre Ibadan.",
+      "Join us to celebrate six decades of grace, love, and life. January 27, 2027, Le Ville Event Centre, Opposite Eleyele Police Headquarters, Eleyele, Ibadan.",
     type: 'website',
   },
 };
