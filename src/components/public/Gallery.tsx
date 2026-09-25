@@ -18,16 +18,6 @@ export const Gallery: React.FC = () => {
       subtitle: 'A journey adorned in dignity and grace',
     },
     {
-      src: '/Funmi5.jpg',
-      title: 'Cherished Moments',
-      subtitle: 'Smiling through decades of enduring blessings',
-    },
-    {
-      src: '/Funmi6.jpg',
-      title: 'Proud Family Milestones',
-      subtitle: 'Celebrating academic excellence and shared triumphs',
-    },
-    {
       src: '/Funmi7.jpg',
       title: 'Golden Jubilee Memories',
       subtitle: 'Surrounded by joy, prayer, and loving honor',
@@ -36,6 +26,11 @@ export const Gallery: React.FC = () => {
       src: '/Funmi8.jpg',
       title: 'Enduring Sisterhood',
       subtitle: 'Sharing laughter, elegance, and timeless memories',
+    },
+    {
+      src: '/Funmi6.jpg',
+      title: 'Proud Family Milestones',
+      subtitle: 'Celebrating academic excellence and shared triumphs',
     },
     {
       src: '/Funmi9.jpg',
