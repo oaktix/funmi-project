@@ -34,8 +34,8 @@ export const EVENT_CONFIG: EventConfig = {
   headline: "FABULOUS FUNMI @ 60",
   celebrantName: "Funmilayo Ogunbanwo",
   date: "January 27, 2027",
-  time: "12:00 PM WAT",
-  isoDateTime: "2027-01-27T12:00:00+01:00",
+  time: "1:00 PM WAT",
+  isoDateTime: "2027-01-27T13:00:00+01:00",
   venueName: "Le Ville Event Centre",
   venueAddress: "Opposite Eleyele Police Headquarters, Eleyele, Ibadan",
   coordinates: {

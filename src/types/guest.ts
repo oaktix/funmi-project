@@ -11,6 +11,7 @@ export interface Guest {
   status: GuestStatus;
   source: GuestSource;
   attendance?: AttendanceOption;
+  guest_of?: string | null;
   qr_payload: string | null;
   ticket_path: string | null;
   created_at: string;
@@ -25,6 +26,7 @@ export interface RSVPFormData {
   fullName: string;
   email: string;
   phone: string;
+  guestOf?: string;
   attendance?: AttendanceOption;
 }
 

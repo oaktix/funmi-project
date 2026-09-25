@@ -231,6 +231,7 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
             <tr>
               <th>Guest ID</th>
               <th>Name</th>
+              <th>Guest Of</th>
               <th>Email</th>
               <th>Phone</th>
               <th>Response</th>
@@ -271,6 +272,15 @@ export const GuestTable: React.FC<GuestTableProps> = ({ guests, onRefresh }) => 
                     >
                       {guest.full_name}
                     </Link>
+                  </td>
+                  <td>
+                    {guest.guest_of ? (
+                      <span style={{ fontSize: '12px', color: 'var(--color-emerald-dark)', fontWeight: 500 }}>
+                        {guest.guest_of}
+                      </span>
+                    ) : (
+                      <span style={{ color: 'var(--color-text-light)', fontSize: '11px' }}>—</span>
+                    )}
                   </td>
                   <td>{guest.email}</td>
                   <td>{guest.phone}</td>

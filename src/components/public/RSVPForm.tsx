@@ -7,6 +7,7 @@ export const RSVPForm: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [guestOf, setGuestOf] = useState('');
   const [attendance, setAttendance] = useState<'attending' | 'declined'>('attending');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,7 +21,7 @@ export const RSVPForm: React.FC = () => {
 
     // Client-side validation
     if (!fullName.trim() || !email.trim() || !phone.trim()) {
-      setErrorMessage('Please complete all three mandatory fields.');
+      setErrorMessage('Please complete all mandatory fields.');
       return;
     }
 
@@ -31,6 +32,7 @@ export const RSVPForm: React.FC = () => {
         fullName: fullName.trim(),
         email: email.trim(),
         phone: phone.trim(),
+        guestOf: guestOf.trim(),
         attendance,
       });
 
@@ -42,6 +44,7 @@ export const RSVPForm: React.FC = () => {
         setFullName('');
         setEmail('');
         setPhone('');
+        setGuestOf('');
       }
     } catch {
       setErrorMessage('An unexpected connection error occurred. Please try again.');
@@ -254,6 +257,21 @@ export const RSVPForm: React.FC = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="guestOf" className="form-label">
+                Guest Of <span style={{ textTransform: 'none', fontWeight: 400, color: 'var(--color-text-muted)' }}>(Optional / Relationship or Inviting Host)</span>
+              </label>
+              <input
+                id="guestOf"
+                type="text"
+                className="form-input"
+                placeholder="e.g. Celebrant, Ogunbanwo Family, Church Member, Colleague"
+                value={guestOf}
+                onChange={(e) => setGuestOf(e.target.value)}
                 disabled={isSubmitting}
               />
             </div>

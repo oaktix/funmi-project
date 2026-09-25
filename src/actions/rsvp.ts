@@ -57,11 +57,14 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
       };
     }
 
+    const guestOf = formData.guestOf?.trim() || null;
+
     // 3. Create Guest Record: status = 'pending' (or 'rejected' if declined)
     const recordPayload: Record<string, unknown> = {
       full_name: fullName,
       email: email,
       phone: phone,
+      guest_of: guestOf,
       status: attendance === 'declined' ? 'rejected' : 'pending',
       source: 'rsvp',
       attendance: attendance,
@@ -69,9 +72,14 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     let { error: insertError } = await supabase.from('guests').insert(recordPayload);
 
-    // If attendance column is not yet created in Supabase DB, fallback gracefully
-    if (insertError && (insertError.message?.includes('attendance') || insertError.code === '42703')) {
-      delete recordPayload.attendance;
+    // If attendance or guest_of column is not yet created in Supabase DB, fallback gracefully
+    if (insertError && (insertError.message?.includes('guest_of') || insertError.message?.includes('attendance') || insertError.code === '42703')) {
+      if (insertError.message?.includes('guest_of')) {
+        delete recordPayload.guest_of;
+      }
+      if (insertError.message?.includes('attendance')) {
+        delete recordPayload.attendance;
+      }
       const retry = await supabase.from('guests').insert(recordPayload);
       insertError = retry.error;
     }

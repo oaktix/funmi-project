@@ -96,6 +96,15 @@ export default async function GuestDetailPage({ params }: { params: Promise<{ id
 
             <div>
               <span style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
+                Guest Of
+              </span>
+              <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-emerald-dark)' }}>
+                {guest.guest_of || 'Not specified'}
+              </span>
+            </div>
+
+            <div>
+              <span style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
                 Created At
               </span>
               <span style={{ fontSize: '13px' }}>{new Date(guest.created_at).toLocaleString()}</span>

@@ -612,6 +612,7 @@ export async function exportGuestsCsvAction(filter?: {
   const headers = [
     'Guest ID',
     'Full Name',
+    'Guest Of',
     'Email',
     'Phone',
     'Attendance Response',
@@ -633,6 +634,7 @@ export async function exportGuestsCsvAction(filter?: {
     [
       escapeCsv(g.guest_id),
       escapeCsv(g.full_name),
+      escapeCsv(g.guest_of),
       escapeCsv(g.email),
       escapeCsv(g.phone),
       escapeCsv(g.attendance === 'declined' ? "Sorry, I can't make it" : 'Yes, I will be there'),
