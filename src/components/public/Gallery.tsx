@@ -42,6 +42,21 @@ export const Gallery: React.FC = () => {
       title: 'Love & Celebration',
       subtitle: 'Vibrant fellowship with family and loved ones',
     },
+    {
+      src: '/Funmi10.jpg',
+      title: 'Regal In White & Wine',
+      subtitle: 'Radiant alongside daughter in graceful gele',
+    },
+    {
+      src: '/Funmi11.jpg',
+      title: 'Generations of Joy',
+      subtitle: 'Surrounded by children, family, and boundless laughter',
+    },
+    {
+      src: '/Funmi12.jpg',
+      title: 'Warmth & Affection',
+      subtitle: 'Sharing smiles and heartfelt embraces',
+    },
   ];
 
   return (
