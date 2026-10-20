@@ -36,15 +36,16 @@ export const EVENT_CONFIG: EventConfig = {
   date: "January 27, 2027",
   time: "1:00 PM WAT",
   isoDateTime: "2027-01-27T13:00:00+01:00",
-  venueName: "Le Ville Event Centre",
-  venueAddress: "Opposite Eleyele Police Headquarters, Eleyele, Ibadan",
+  venueName: "De-Signature Tower Hotels and Suites, Ibadan",
+  venueAddress:
+    "Plot 153 GRA, Jericho Roundabout, beside Manhattan Hall, Jericho Ibadan",
   coordinates: {
-    lat: 7.4082,
-    lng: 3.868,
+    lat: 7.4015,
+    lng: 3.8727,
   },
   // OpenStreetMap directions URL
   directionsUrl:
-    "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=%3B7.4082%2C3.8680",
+    "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=%3B7.4015%2C3.8727",
   theme: {
     emerald: "#145A45",
     emeraldDark: "#0E3F30",

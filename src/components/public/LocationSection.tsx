@@ -3,7 +3,7 @@ import { EVENT_CONFIG } from '@/config/event';
 
 export const LocationSection: React.FC = () => {
   const { lat, lng } = EVENT_CONFIG.coordinates;
-  // OpenStreetMap embed URL with bounding box around ICC Ibadan
+  // OpenStreetMap embed URL with bounding box around the venue
   const delta = 0.005;
   const bbox = `${lng - delta}%2C${lat - delta}%2C${lng + delta}%2C${lat + delta}`;
   const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
@@ -37,7 +37,7 @@ export const LocationSection: React.FC = () => {
       </h2>
 
       <p style={{ fontSize: '15px', color: 'var(--color-text-muted)', marginBottom: '32px', maxWidth: '600px', margin: '0 auto 32px auto' }}>
-        {EVENT_CONFIG.venueName} is conveniently situated {EVENT_CONFIG.venueAddress}.
+        {EVENT_CONFIG.venueName} is conveniently situated at {EVENT_CONFIG.venueAddress}.
       </p>
 
       {/* Map Container */}
