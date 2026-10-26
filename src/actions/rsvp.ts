@@ -36,9 +36,22 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     if (checkError) {
       console.error('Database check error:', checkError);
+      // Provide more specific error based on error code
+      let userMessage = 'Unable to process RSVP at this time. Please try again later.';
+      if (checkError.code === '42P01') {
+        userMessage = 'Database table not found. Please contact the administrator.';
+      } else if (checkError.code === '42703') {
+        userMessage = 'Database schema mismatch. Please contact the administrator.';
+      } else if (checkError.code === 'PGRST301') {
+        userMessage = 'Database connection failed. Please try again shortly.';
+      }
+      // In development, include error code for debugging
+      if (process.env.NODE_ENV === 'development') {
+        userMessage += ` (Code: ${checkError.code})`;
+      }
       return {
         success: false,
-        error: 'Unable to process RSVP at this time. Please try again later.',
+        error: userMessage,
       };
     }
 
@@ -86,9 +99,20 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     if (insertError) {
       console.error('Insert RSVP error:', insertError);
+      let userMessage = 'We were unable to save your RSVP. Please try again shortly.';
+      if (insertError.code === '42P01') {
+        userMessage = 'Database table not found. Please contact the administrator.';
+      } else if (insertError.code === '42703') {
+        userMessage = 'Database schema mismatch. Please contact the administrator.';
+      } else if (insertError.code === '23505') {
+        userMessage = 'A guest with this email already exists.';
+      }
+      if (process.env.NODE_ENV === 'development') {
+        userMessage += ` (Code: ${insertError.code})`;
+      }
       return {
         success: false,
-        error: 'We were unable to save your RSVP. Please try again shortly.',
+        error: userMessage,
       };
     }
 
