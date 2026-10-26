@@ -36,6 +36,14 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     if (checkError) {
       console.error('Database check error:', checkError);
+      // Provide more specific error based on error code
+      if (checkError.code === 'PGRST116') {
+        // Multiple rows returned - this shouldn't happen with unique constraint
+        return {
+          success: false,
+          error: 'A system error occurred. Please contact support.',
+        };
+      }
       return {
         success: false,
         error: 'Unable to process RSVP at this time. Please try again later.',
@@ -86,6 +94,13 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     if (insertError) {
       console.error('Insert RSVP error:', insertError);
+      // Check for unique constraint violation on email
+      if (insertError.code === '23505' && insertError.message?.includes('email')) {
+        return {
+          success: false,
+          error: 'An RSVP with this email address has already been received.',
+        };
+      }
       return {
         success: false,
         error: 'We were unable to save your RSVP. Please try again shortly.',
