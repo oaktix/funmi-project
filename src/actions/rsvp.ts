@@ -36,6 +36,19 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     if (checkError) {
       console.error('Database check error:', checkError);
+      // Provide more specific error based on error code
+      if (checkError.code === '42P01') {
+        return {
+          success: false,
+          error: 'The RSVP system is not configured correctly. Please contact the event organizers.',
+        };
+      }
+      if (checkError.code === 'PGRST301') {
+        return {
+          success: false,
+          error: 'Database connection failed. Please try again in a moment.',
+        };
+      }
       return {
         success: false,
         error: 'Unable to process RSVP at this time. Please try again later.',
@@ -86,6 +99,18 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
 
     if (insertError) {
       console.error('Insert RSVP error:', insertError);
+      if (insertError.code === '23505') {
+        return {
+          success: false,
+          error: 'An RSVP with this email address already exists.',
+        };
+      }
+      if (insertError.code === '42P01') {
+        return {
+          success: false,
+          error: 'The RSVP system is not configured correctly. Please contact the event organizers.',
+        };
+      }
       return {
         success: false,
         error: 'We were unable to save your RSVP. Please try again shortly.',
@@ -107,6 +132,12 @@ export async function submitRsvpAction(formData: RSVPFormData): Promise<ApiRespo
     };
   } catch (err) {
     console.error('Server exception in submitRsvpAction:', err);
+    if (err instanceof Error && err.message.includes('Supabase admin credentials')) {
+      return {
+        success: false,
+        error: 'Server configuration error. Please contact the event organizers.',
+      };
+    }
     return {
       success: false,
       error: 'An unexpected system error occurred. Please try again.',
