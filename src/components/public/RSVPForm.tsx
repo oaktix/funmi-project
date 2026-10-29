@@ -58,7 +58,7 @@ export const RSVPForm: React.FC = () => {
       id="rsvp"
       style={{
         padding: '80px 24px',
-        backgroundColor: 'var(--color-ivory-light)',
+        backgroundColor: 'var(--color-gold-light)',
         borderTop: '1px solid var(--color-border-subtle)',
         borderBottom: '1px solid var(--color-border-subtle)',
       }}
@@ -286,8 +286,8 @@ export const RSVPForm: React.FC = () => {
               {isSubmitting
                 ? 'Submitting Response...'
                 : attendance === 'attending'
-                ? 'CONFIRM RSVP ATTENDANCE'
-                : 'SUBMIT RSVP REGRETS'}
+                  ? 'CONFIRM RSVP ATTENDANCE'
+                  : 'SUBMIT RSVP REGRETS'}
             </button>
 
             <p

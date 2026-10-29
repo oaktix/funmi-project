@@ -19,8 +19,8 @@ export interface EventConfig {
     emerald: string;
     emeraldDark: string;
     emeraldLight: string;
-    ivory: string;
-    ivoryMuted: string;
+    gold: string;
+    goldMuted: string;
     textDark: string;
     textMuted: string;
     borderMuted: string;
@@ -50,8 +50,8 @@ export const EVENT_CONFIG: EventConfig = {
     emerald: "#145A45",
     emeraldDark: "#0E3F30",
     emeraldLight: "#1D755B",
-    ivory: "#F7F2E8",
-    ivoryMuted: "#ECE6D8",
+    gold: "#F7F2E8",
+    goldMuted: "#ECE6D8",
     textDark: "#171A17",
     textMuted: "#60665F",
     borderMuted: "#D6CEBF",

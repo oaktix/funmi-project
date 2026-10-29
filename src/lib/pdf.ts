@@ -12,7 +12,7 @@ export interface TicketPdfOptions {
  * Generates an editorial, print-ready PDF invitation ticket.
  * Built with pdf-lib for flawless 100% Vercel and serverless compatibility.
  * Features:
- * - Emerald (#145A45) and Ivory (#F7F2E8) palette
+ * - Emerald (#145A45) and gold (#F7F2E8) palette
  * - Serif typographic hierarchy with delicate decorative borders
  * - Embedded high-resolution Emerald QR code
  * - Clickable OpenStreetMap directions link and clear venue text
@@ -38,8 +38,8 @@ export async function generateTicketPdf({
   const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
   // Colors:
-  // Ivory: #F7F2E8 -> (247/255, 242/255, 232/255)
-  const ivory = rgb(247 / 255, 242 / 255, 232 / 255);
+  // gold: #F7F2E8 -> (247/255, 242/255, 232/255)
+  const gold = rgb(247 / 255, 242 / 255, 232 / 255);
   // Emerald: #145A45 -> (20/255, 90/255, 69/255)
   const emerald = rgb(20 / 255, 90 / 255, 69 / 255);
   // Charcoal text: #171A17 -> (23/255, 26/255, 23/255)
@@ -49,13 +49,13 @@ export async function generateTicketPdf({
   // Subtle Gold rule: #C5A059 -> (197/255, 160/255, 89/255)
   const gold = rgb(197 / 255, 160 / 255, 89 / 255);
 
-  // 1. Fill Ivory Background
+  // 1. Fill gold Background
   page.drawRectangle({
     x: 0,
     y: 0,
     width,
     height,
-    color: ivory,
+    color: gold,
   });
 
   // 2. Double Fine Border (Outer & Inner frame)
@@ -186,7 +186,7 @@ export async function generateTicketPdf({
     y: linkY + 6.5,
     size: 8.5,
     font: helveticaBold,
-    color: ivory,
+    color: gold,
   });
 
   // Bottom Footer

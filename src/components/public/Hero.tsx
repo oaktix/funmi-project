@@ -122,7 +122,7 @@ export const Hero: React.FC = () => {
         >
           Six decades of grace, love, family, and cherished memories. With hearts
           full of gratitude, we invite you to join us in honoring Funmilayo
-          Ogunbanwo as we herald this golden milestone.
+          Ogunbanwo as we herald this Diamond milestone.
         </p>
 
         {/* Key Event Details Summary */}

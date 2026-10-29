@@ -7,7 +7,7 @@ export const EventDetails: React.FC = () => {
       id="details"
       style={{
         padding: '70px 24px',
-        backgroundColor: 'var(--color-ivory-light)',
+        backgroundColor: 'var(--color-gold-light)',
         borderTop: '1px solid var(--color-border-subtle)',
         borderBottom: '1px solid var(--color-border-subtle)',
       }}
@@ -114,14 +114,14 @@ export const EventDetails: React.FC = () => {
           style={{
             marginTop: '44px',
             padding: '16px 24px',
-            backgroundColor: 'var(--color-ivory)',
+            backgroundColor: 'var(--color-gold)',
             border: '1px solid var(--color-border-subtle)',
             fontSize: '13px',
             color: 'var(--color-text-muted)',
             display: 'inline-block',
           }}
         >
-          Theme: <strong>Emerald and Ivory</strong> | Admission: <strong>Approved RSVP required</strong> (one person only)
+          Theme: <strong>Emerald and gold</strong> | Admission: <strong>Approved RSVP required</strong> (one person only)
         </div>
       </div>
     </section>

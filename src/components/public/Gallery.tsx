@@ -19,7 +19,7 @@ export const Gallery: React.FC = () => {
     },
     {
       src: '/Funmi7.jpg',
-      title: 'Golden Jubilee Memories',
+      title: 'Diamond Jubilee Memories',
       subtitle: 'Surrounded by joy, prayer, and loving honor',
     },
     {
@@ -108,7 +108,7 @@ export const Gallery: React.FC = () => {
                 height: '320px',
                 overflow: 'hidden',
                 border: '1px solid var(--color-gold)',
-                backgroundColor: 'var(--color-ivory-light)',
+                backgroundColor: 'var(--color-gold-light)',
               }}
             >
               <img

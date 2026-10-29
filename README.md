@@ -9,7 +9,7 @@ Production-ready digital invitation, RSVP management, and ticketing platform for
 - **Transactional Email**: Resend with PDF ticket attachment
 - **Map & Geolocation**: OpenStreetMap with custom venue marker and direct navigation
 - **Ticketing & QR Codes**: `pdf-lib` (pure server-side vector PDF generation) and `qrcode`
-- **Design System**: Emerald (`#145A45`) & Ivory (`#F7F2E8`) editorial stationery styling
+- **Design System**: Emerald (`#145A45`) & gold (`#F7F2E8`) editorial stationery styling
 
 ---
 
@@ -63,7 +63,7 @@ Production-ready digital invitation, RSVP management, and ticketing platform for
 - `/`: Public invitation webpage with Hero, Countdown, Event Particulars, Gallery, OpenStreetMap Directions, and Public RSVP Form.
 - `/ticket/[guestId]`: Secure, individual digital ticket page displaying the guest name, formatted Guest ID, QR code, event specifics, and PDF download button.
 - `/api/ticket/[guestId]`: Pure server-side vector PDF generation endpoint (`pdf-lib`).
-- `/admin/login`: Admin sign-in interface styled in Emerald & Ivory.
+- `/admin/login`: Admin sign-in interface styled in Emerald & gold.
 - `/admin`: Overview console featuring real-time statistics directly from Supabase (Total Guests, Pending RSVPs, Approved, Rejected, Revoked).
 - `/admin/pending`: Dedicated approval queue for public RSVPs.
 - `/admin/guests`: Searchable and filterable guest registry with live CSV export (`DOWNLOAD GUEST LIST`).
@@ -78,7 +78,7 @@ When an administrator approves a guest or adds one manually:
 1. Verifies the guest is currently in `pending` status.
 2. Atomically issues the next sequential Guest ID (`FF60-XXXX`).
 3. Generates the QR code payload (`Fabulous Funmi @ 60`, Guest ID, Guest Name).
-4. Generates a server-side vector PDF ticket styled in Emerald & Ivory.
+4. Generates a server-side vector PDF ticket styled in Emerald & gold.
 5. Saves ticket information and updates guest state to `approved`.
 6. Sends the official email invitation via Resend with the PDF ticket attached.
 7. Subsequent accidental double-clicks reuse the existing Guest ID and prevent duplicate tickets or emails.

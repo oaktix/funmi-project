@@ -7,10 +7,10 @@
   --color-emerald-soft: #E8F0EC;
 
   /* Surfaces */
-  --color-ivory: #F7F2E8;
-  --color-ivory-light: #FDFBF7;
-  --color-ivory-muted: #EBE4D5;
-  --color-ivory-card: #FFFFFF;
+  --color-gold: #F7F2E8;
+  --color-gold-light: #FDFBF7;
+  --color-gold-muted: #EBE4D5;
+  --color-gold-card: #FFFFFF;
 
   /* Typographic Ink */
   --color-text-dark: #171A17;
@@ -50,7 +50,7 @@
 
 html {
   font-family: var(--font-sans);
-  background-color: var(--color-ivory);
+  background-color: var(--color-gold);
   color: var(--color-text-dark);
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
@@ -59,7 +59,7 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--color-ivory);
+  background-color: var(--color-gold);
   color: var(--color-text-dark);
   line-height: 1.6;
 }
@@ -93,7 +93,7 @@ a:hover {
   justify-content: center;
   padding: 14px 32px;
   background-color: var(--color-emerald);
-  color: var(--color-ivory);
+  color: var(--color-gold);
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
@@ -107,7 +107,7 @@ a:hover {
 
 .btn-primary:hover {
   background-color: var(--color-emerald-dark);
-  color: var(--color-ivory);
+  color: var(--color-gold);
 }
 
 .btn-primary:active {
@@ -140,7 +140,7 @@ a:hover {
 
 .btn-secondary:hover {
   background-color: var(--color-emerald);
-  color: var(--color-ivory);
+  color: var(--color-gold);
 }
 
 .btn-secondary:active {
@@ -157,7 +157,7 @@ a:hover {
 .editorial-frame-inner {
   border: 1px solid var(--color-gold);
   padding: 32px;
-  background-color: var(--color-ivory-light);
+  background-color: var(--color-gold-light);
 }
 
 /* Restrained Table Layout */
@@ -176,7 +176,7 @@ a:hover {
 }
 
 .data-table th {
-  background-color: var(--color-ivory-muted);
+  background-color: var(--color-gold-muted);
   color: var(--color-text-dark);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -194,7 +194,7 @@ a:hover {
 }
 
 .data-table tr:hover {
-  background-color: var(--color-ivory-light);
+  background-color: var(--color-gold-light);
 }
 
 /* Status Badges - Restrained square boxes, NO pill badges */

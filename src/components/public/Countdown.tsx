@@ -43,7 +43,7 @@ export const Countdown: React.FC = () => {
 
   if (timeLeft.isPast) {
     return (
-      <div style={{ textAlign: 'center', padding: '36px 20px', backgroundColor: 'var(--color-ivory-light)', borderBottom: '1px solid var(--color-border-subtle)' }}>
+      <div style={{ textAlign: 'center', padding: '36px 20px', backgroundColor: 'var(--color-gold-light)', borderBottom: '1px solid var(--color-border-subtle)' }}>
         <p style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', color: 'var(--color-emerald)' }}>
           Today, we celebrate Funmi.
         </p>
@@ -55,7 +55,7 @@ export const Countdown: React.FC = () => {
     <div
       style={{
         padding: '40px 20px',
-        backgroundColor: 'var(--color-ivory-light)',
+        backgroundColor: 'var(--color-gold-light)',
         borderBottom: '1px solid var(--color-border-subtle)',
         textAlign: 'center',
       }}

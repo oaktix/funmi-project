@@ -28,7 +28,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
   ];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-ivory)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-gold)' }}>
       {/* Admin Top Navigation */}
       <header
         style={{
