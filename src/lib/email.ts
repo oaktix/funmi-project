@@ -149,6 +149,9 @@ export async function sendApprovalEmail({
       <div class="detail-label">Venue</div>
       <div class="detail-val">${EVENT_CONFIG.venueName}</div>
       <div style="font-size: 13px; color: #60665F; margin-top: -6px;">${EVENT_CONFIG.venueAddress}</div>
+
+      <div class="detail-label">Color of the Day</div>
+      <div class="detail-val">${EVENT_CONFIG.colorOfTheDay}</div>
     </div>
 
     <div>

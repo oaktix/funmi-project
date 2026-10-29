@@ -58,7 +58,7 @@ export const RSVPForm: React.FC = () => {
       id="rsvp"
       style={{
         padding: '80px 24px',
-        backgroundColor: 'var(--color-gold-light)',
+        backgroundColor: 'var(--color-ivory-light)',
         borderTop: '1px solid var(--color-border-subtle)',
         borderBottom: '1px solid var(--color-border-subtle)',
       }}

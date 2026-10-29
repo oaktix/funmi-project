@@ -10,6 +10,7 @@ export interface EventConfig {
   isoDateTime: string; // ISO 8601 for countdown
   venueName: string;
   venueAddress: string;
+  colorOfTheDay: string;
   coordinates: {
     lat: number;
     lng: number;
@@ -19,8 +20,8 @@ export interface EventConfig {
     emerald: string;
     emeraldDark: string;
     emeraldLight: string;
-    gold: string;
-    goldMuted: string;
+    ivory: string;
+    ivoryMuted: string;
     textDark: string;
     textMuted: string;
     borderMuted: string;
@@ -34,11 +35,12 @@ export const EVENT_CONFIG: EventConfig = {
   headline: "FABULOUS FUNMI @ 60",
   celebrantName: "Funmilayo Ogunbanwo",
   date: "January 27, 2027",
-  time: "1:00 PM WAT",
-  isoDateTime: "2027-01-27T13:00:00+01:00",
+  time: "2:00 PM WAT",
+  isoDateTime: "2027-01-27T14:00:00+01:00",
   venueName: "De-Signature Tower Hotels and Suites, Ibadan",
   venueAddress:
     "Plot 153 GRA, Jericho Roundabout, beside Manhattan Hall, Jericho Ibadan",
+  colorOfTheDay: "Emerald and Gold",
   coordinates: {
     lat: 7.4015,
     lng: 3.8727,
@@ -50,8 +52,8 @@ export const EVENT_CONFIG: EventConfig = {
     emerald: "#145A45",
     emeraldDark: "#0E3F30",
     emeraldLight: "#1D755B",
-    gold: "#F7F2E8",
-    goldMuted: "#ECE6D8",
+    ivory: "#F7F2E8",
+    ivoryMuted: "#ECE6D8",
     textDark: "#171A17",
     textMuted: "#60665F",
     borderMuted: "#D6CEBF",

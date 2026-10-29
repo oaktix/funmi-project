@@ -108,7 +108,7 @@ export const Gallery: React.FC = () => {
                 height: '320px',
                 overflow: 'hidden',
                 border: '1px solid var(--color-gold)',
-                backgroundColor: 'var(--color-gold-light)',
+                backgroundColor: 'var(--color-ivory-light)',
               }}
             >
               <img

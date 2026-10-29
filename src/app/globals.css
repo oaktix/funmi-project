@@ -7,10 +7,12 @@
   --color-emerald-soft: #E8F0EC;
 
   /* Surfaces */
-  --color-gold: #F7F2E8;
+  --color-ivory: #F7F2E8;
+  --color-ivory-light: #FDFBF7;
+  --color-ivory-muted: #EBE4D5;
+  --color-ivory-card: #FFFFFF;
   --color-gold-light: #FDFBF7;
   --color-gold-muted: #EBE4D5;
-  --color-gold-card: #FFFFFF;
 
   /* Typographic Ink */
   --color-text-dark: #171A17;
@@ -21,6 +23,7 @@
   --color-border-subtle: #D9D2C3;
   --color-border-emerald: #145A45;
   --color-gold: #C5A059;
+  --color-gold-dark: #9A7736;
 
   /* Status Colors (Solid, restrained tones - no neon) */
   --color-status-pending: #8C6D1F;
@@ -50,7 +53,7 @@
 
 html {
   font-family: var(--font-sans);
-  background-color: var(--color-gold);
+  background-color: var(--color-ivory);
   color: var(--color-text-dark);
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
@@ -59,7 +62,7 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--color-gold);
+  background-color: var(--color-ivory);
   color: var(--color-text-dark);
   line-height: 1.6;
 }
@@ -93,7 +96,7 @@ a:hover {
   justify-content: center;
   padding: 14px 32px;
   background-color: var(--color-emerald);
-  color: var(--color-gold);
+  color: var(--color-ivory);
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
@@ -107,7 +110,7 @@ a:hover {
 
 .btn-primary:hover {
   background-color: var(--color-emerald-dark);
-  color: var(--color-gold);
+  color: var(--color-ivory);
 }
 
 .btn-primary:active {
@@ -140,7 +143,7 @@ a:hover {
 
 .btn-secondary:hover {
   background-color: var(--color-emerald);
-  color: var(--color-gold);
+  color: var(--color-ivory);
 }
 
 .btn-secondary:active {

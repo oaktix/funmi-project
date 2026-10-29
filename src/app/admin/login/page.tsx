@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'var(--color-gold)',
+        backgroundColor: 'var(--color-ivory)',
         padding: '24px',
       }}
     >

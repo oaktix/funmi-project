@@ -15,7 +15,7 @@ export default async function GuestTicketPage({
   // 1. Invalid or Not Found State
   if (!guest) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-gold)', padding: '24px' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-ivory)', padding: '24px' }}>
         <div style={{ maxWidth: '480px', width: '100%', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border-subtle)', padding: '40px 24px', textAlign: 'center' }}>
           <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', color: 'var(--color-emerald)', marginBottom: '12px' }}>
             Invitation Not Found
@@ -32,7 +32,7 @@ export default async function GuestTicketPage({
   // 2. Revoked State
   if (guest.status === 'revoked') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-gold)', padding: '24px' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-ivory)', padding: '24px' }}>
         <div style={{ maxWidth: '480px', width: '100%', backgroundColor: '#FFFFFF', border: '1px solid #E4BABA', padding: '40px 24px', textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--color-status-rejected)', fontWeight: 600, marginBottom: '10px' }}>
             Notice
@@ -52,7 +52,7 @@ export default async function GuestTicketPage({
   // 3. Pending or Rejected State
   if (guest.status !== 'approved') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-gold)', padding: '24px' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-ivory)', padding: '24px' }}>
         <div style={{ maxWidth: '480px', width: '100%', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border-subtle)', padding: '40px 24px', textAlign: 'center' }}>
           <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', color: 'var(--color-emerald)', marginBottom: '12px' }}>
             Invitation Awaiting Approval
@@ -72,7 +72,7 @@ export default async function GuestTicketPage({
   );
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-gold)', padding: '48px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-ivory)', padding: '48px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div style={{ maxWidth: '520px', width: '100%' }}>
         {/* Top Back Link */}
         <div style={{ marginBottom: '20px', textAlign: 'left' }}>
@@ -135,7 +135,7 @@ export default async function GuestTicketPage({
           {/* Guest Name & ID Banner */}
           <div
             style={{
-              backgroundColor: 'var(--color-gold-light)',
+              backgroundColor: 'var(--color-ivory-light)',
               border: '1px solid var(--color-border-subtle)',
               padding: '16px',
               marginBottom: '24px',
@@ -182,6 +182,15 @@ export default async function GuestTicketPage({
               <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '2px' }}>
                 {EVENT_CONFIG.venueAddress}
               </div>
+            </div>
+
+            <div style={{ marginBottom: '14px' }}>
+              <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--color-text-muted)', display: 'block' }}>
+                Color of the Day
+              </span>
+              <strong style={{ fontSize: '14px', color: 'var(--color-emerald)' }}>
+                {EVENT_CONFIG.colorOfTheDay}
+              </strong>
             </div>
           </div>
 

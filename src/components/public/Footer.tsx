@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
       style={{
         padding: '60px 24px 40px 24px',
         backgroundColor: 'var(--color-emerald-dark)',
-        color: 'var(--color-gold)',
+        color: 'var(--color-ivory)',
         textAlign: 'center',
       }}
     >
@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
           style={{
             fontFamily: 'var(--font-serif)',
             fontSize: '22px',
-            color: 'var(--color-gold)',
+            color: 'var(--color-ivory)',
             fontWeight: 700,
             marginBottom: '8px',
           }}
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
         <p
           style={{
             fontSize: '13px',
-            color: 'var(--color-gold-muted)',
+            color: 'var(--color-ivory-muted)',
             marginBottom: '24px',
           }}
         >
@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
         <p
           style={{
             fontSize: '13px',
-            color: 'var(--color-gold-muted)',
+            color: 'var(--color-ivory-muted)',
             lineHeight: 1.8,
             marginBottom: '32px',
           }}
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
             flexWrap: 'wrap',
             gap: '12px',
             fontSize: '11px',
-            color: 'var(--color-gold-muted)',
+            color: 'var(--color-ivory-muted)',
           }}
         >
           <span>A celebration of life, family and faith.</span>

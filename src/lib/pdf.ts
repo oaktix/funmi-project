@@ -38,8 +38,8 @@ export async function generateTicketPdf({
   const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
   // Colors:
-  // gold: #F7F2E8 -> (247/255, 242/255, 232/255)
-  const gold = rgb(247 / 255, 242 / 255, 232 / 255);
+  // Ivory: #F7F2E8 -> (247/255, 242/255, 232/255)
+  const ivory = rgb(247 / 255, 242 / 255, 232 / 255);
   // Emerald: #145A45 -> (20/255, 90/255, 69/255)
   const emerald = rgb(20 / 255, 90 / 255, 69 / 255);
   // Charcoal text: #171A17 -> (23/255, 26/255, 23/255)
@@ -49,13 +49,13 @@ export async function generateTicketPdf({
   // Subtle Gold rule: #C5A059 -> (197/255, 160/255, 89/255)
   const gold = rgb(197 / 255, 160 / 255, 89 / 255);
 
-  // 1. Fill gold Background
+  // 1. Fill Ivory Background
   page.drawRectangle({
     x: 0,
     y: 0,
     width,
     height,
-    color: gold,
+    color: ivory,
   });
 
   // 2. Double Fine Border (Outer & Inner frame)
@@ -186,8 +186,17 @@ export async function generateTicketPdf({
     y: linkY + 6.5,
     size: 8.5,
     font: helveticaBold,
-    color: gold,
+    color: ivory,
   });
+
+  // Color of the Day
+  drawCenteredText(
+    `COLOR OF THE DAY: ${EVENT_CONFIG.colorOfTheDay.toUpperCase()}`,
+    56,
+    8.5,
+    helveticaBold,
+    gold
+  );
 
   // Bottom Footer
   drawCenteredText(
