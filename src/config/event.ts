@@ -40,7 +40,7 @@ export const EVENT_CONFIG: EventConfig = {
   venueName: "De-Signature Tower Hotels and Suites, Ibadan",
   venueAddress:
     "Plot 153 GRA, Jericho Roundabout, beside Manhattan Hall, Jericho Ibadan",
-  colorOfTheDay: "Emerald and Gold",
+  colorOfTheDay: "Gold Gele on Emerald Attire",
   coordinates: {
     lat: 7.4015,
     lng: 3.8727,
@@ -71,3 +71,11 @@ export const CELEBRATION_COPY = {
   ticketInvitationNotice:
     "This ticket admits one honored guest. Please present this document or QR code upon arrival at the venue.",
 };
+
+export const GUEST_OF_OPTIONS = [
+  "Celebrant",
+  "Abiola Ogunbanwo",
+  "Olamide Ogunbanwo and Sheriff Atese",
+  "Abimbola Ogunbanwo Adeyi and Tomisin Adeyi",
+  "Feyikemi Ogunbanwo",
+] as const;

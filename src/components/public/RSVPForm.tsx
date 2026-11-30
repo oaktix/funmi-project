@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { submitRsvpAction } from '@/actions/rsvp';
+import { GUEST_OF_OPTIONS } from '@/config/event';
 
 export const RSVPForm: React.FC = () => {
   const [fullName, setFullName] = useState('');
@@ -263,17 +264,22 @@ export const RSVPForm: React.FC = () => {
 
             <div className="form-group">
               <label htmlFor="guestOf" className="form-label">
-                Guest Of <span style={{ textTransform: 'none', fontWeight: 400, color: 'var(--color-text-muted)' }}>(Optional / Relationship or Inviting Host)</span>
+                Guest Of <span style={{ textTransform: 'none', fontWeight: 400, color: 'var(--color-text-muted)' }}>(Optional / Inviting Host)</span>
               </label>
-              <input
+              <select
                 id="guestOf"
-                type="text"
                 className="form-input"
-                placeholder="e.g. Celebrant, Ogunbanwo Family, Church Member, Colleague"
                 value={guestOf}
                 onChange={(e) => setGuestOf(e.target.value)}
                 disabled={isSubmitting}
-              />
+              >
+                <option value="">Select inviting host (Optional)</option>
+                {GUEST_OF_OPTIONS.map((host) => (
+                  <option key={host} value={host}>
+                    {host}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <button
@@ -302,7 +308,7 @@ export const RSVPForm: React.FC = () => {
             </p>
           </form>
         )}
-      </div>
-    </section>
+    </div>
+    </section >
   );
 };
