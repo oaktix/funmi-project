@@ -78,4 +78,5 @@ export const GUEST_OF_OPTIONS = [
   "Olamide Ogunbanwo and Sheriff Atese",
   "Abimbola Ogunbanwo Adeyi and Tomisin Adeyi",
   "Feyikemi Ogunbanwo",
+  "Yinka Ogunbanwo (Junior)",
 ] as const;
