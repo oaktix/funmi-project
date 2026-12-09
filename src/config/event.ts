@@ -75,7 +75,7 @@ export const CELEBRATION_COPY = {
 export const GUEST_OF_OPTIONS = [
   "Celebrant",
   "Abiola Ogunbanwo",
-  "Olamide Ogunbanwo and Sheriff Atayese",
+  "Olamide Ogunbanwo Atayese and Sheriff Atayese",
   "Abimbola Ogunbanwo Adeyi and Tomisin Adeyi",
   "Feyikemi Ogunbanwo",
   "Yinka Ogunbanwo (Junior)",
