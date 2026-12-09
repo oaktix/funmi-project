@@ -69,7 +69,7 @@ export const CELEBRATION_COPY = {
   invitationMessage:
     "You are cordially invited to celebrate this special milestone with us in Ibadan.",
   ticketInvitationNotice:
-    "This ticket admits one honored guest. Please present this document or QR code upon arrival at the venue.",
+    "This ticket admits one honored guest. Please present this document and/or QR code upon arrival at the venue.",
 };
 
 export const GUEST_OF_OPTIONS = [
